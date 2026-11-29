@@ -138,10 +138,10 @@ button { font-family: inherit; }
 .meteor-btn--experience { left: 87.3%; top: 21.8%; width: 23%; }
 .meteor-btn--experience .label { font-size: clamp(12px, 3.2cqw, 22px); }
 .meteor-btn--experience:hover { transform: translate(-50%, -50%) scale(1.08) rotate(4deg); }
-.meteor-btn--portfolio { left: 73.7%; top: 51.6%; width: 24%; }
+.meteor-btn--portfolio { left: 86.5%; top: 24.8%; width: 24%; }
 .meteor-btn--portfolio .label { font-size: clamp(13px, 3.6cqw, 26px); }
 .meteor-btn--portfolio:hover { transform: translate(-50%, -50%) scale(1.08) rotate(-4deg); }
-.meteor-btn--hobbies { left: 49%; top: 75.5%; width: 21%; }
+.meteor-btn--hobbies { left: 61.4%; top: 65.8%; width: 21%; }
 .meteor-btn--hobbies .label { font-size: clamp(12px, 3.2cqw, 22px); }
 .meteor-btn--hobbies:hover { transform: translate(-50%, -50%) scale(1.08) rotate(4deg); }
 .meteor-btn--certificates { left: 18.7%; top: 88%; width: 20%; }
@@ -880,3 +880,48 @@ a:hover > .exp-arrow { transform: translateX(8px); color: var(--yellow); }
   .xp-work-img, .xp-work .ph-planet, .xp-work .ph-ring { transition: none; }
   .xp-work:hover .xp-work-img, .xp-work:focus-visible .xp-work-img, .xp-work:active .xp-work-img { transform: none; }
 }
+
+/* ===== Home：工作經驗搬到首頁（自介和 CV 之間） ===== */
+.home-exp { position: relative; z-index: 1; padding: clamp(80px, 10cqw, 140px) var(--pad-x) clamp(16px, 3cqw, 32px); scroll-margin-top: 16px; }
+.home-exp-inner { margin: 0 auto; }
+.home-exp-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: clamp(24px, 3cqw, 36px); }
+.home-exp-head h2 { margin: 0; font: 900 clamp(30px, 3.2cqw, 40px) var(--font-tc); color: var(--yellow); }
+.home-exp-head p { margin: 0; font-size: 16px; line-height: 1.8; color: var(--body); }
+
+/* 首頁工作經驗：顏色收斂，只留標題的黃色，其他用奶油色和淡紫灰 */
+.home-exp { --soft: #a49cc4; --soft-line: rgba(195, 185, 222, .18); }
+.home-exp .eyebrow { color: var(--soft) !important; }
+.home-exp .xp-tabs { border-color: var(--soft-line); }
+.home-exp .xp-tab { color: var(--soft); }
+.home-exp .xp-tab:hover { color: var(--cream); background: rgba(255, 246, 230, .04); }
+.home-exp .xp-tab:focus-visible { outline-color: var(--soft); }
+.home-exp .xp-tab[aria-selected="true"] { color: var(--cream); border-color: var(--cream); background: rgba(255, 246, 230, .05); }
+.home-exp .xp-org { color: var(--cream); }
+.home-exp .xp-at, .home-exp .xp-time { color: var(--soft); }
+.home-exp .xp-points li::before { color: var(--soft); opacity: .7; }
+.home-exp .xp-sub, .home-exp .xp-works-h { color: var(--soft); }
+.home-exp .xp-works-h small { color: var(--soft); opacity: .8; }
+.home-exp .ai-mark { background: none; border: 1px solid var(--soft-line); color: var(--soft); }
+.home-exp .ai-mark b { color: var(--soft); }
+.home-exp .xp-work:hover b, .home-exp .xp-work:focus-visible b { color: var(--cream); }
+@media (hover: hover) { .home-exp .xp-work:hover .xp-work-img { filter: brightness(1.05); box-shadow: 0 14px 28px rgba(0, 0, 0, .4), 0 0 0 1px var(--soft-line); } }
+.home-exp .xp-work:focus-visible .xp-work-img { filter: none; box-shadow: 0 0 0 2px var(--soft); }
+
+/* 電腦版：保留左邊豎排的工作名稱；整塊收在中間 880px 寬，和下面置中的 CV 對齊 */
+@container (min-width: 520px) {
+  .home-exp-inner { max-width: 880px; }
+  .home-exp .xp-tabs { border-left-color: var(--soft-line); }
+  .home-exp .xp-tab[aria-selected="true"] { border-left-color: var(--cream); }
+}
+
+/* 電腦版三欄：工作名稱｜文字｜這份工作的作品，整塊放寬到和 CV 差不多 */
+@container (min-width: 900px) {
+  .home-exp .home-exp-inner { max-width: 1120px; }
+  .home-exp .xp-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 34%); column-gap: clamp(28px, 4cqw, 56px); align-items: start; }
+  .home-exp .xp-panel > * { grid-column: 1; }
+  .home-exp .xp-panel > .xp-works { grid-column: 2; grid-row: 1 / span 20; margin-top: 6px; }
+  .home-exp .xp-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+/* 自傳：多段文字 */
+.about-text { display: flex; flex-direction: column; gap: 14px; max-width: 560px; }

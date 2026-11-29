@@ -12,7 +12,7 @@
 
   const PAGES = [
     { id: 'home', href: 'index.html', label: '首頁' },
-    { id: 'experience', href: 'experience.html', label: '工作經驗' },
+    { id: 'experience', href: 'index.html#experience', label: '經歷' },
     { id: 'portfolio', href: 'portfolio.html', label: '作品集' },
     { id: 'hobbies', href: 'hobbies.html', label: '興趣愛好' },
     { id: 'certificates', href: 'certificates.html', label: '證照' }
@@ -38,7 +38,7 @@
   const NEXT = {
     experience: { href: 'portfolio.html', k: 'NEXT STOP · 下一站', t: '作品集', a: '→' },
     portfolio: { href: 'hobbies.html', k: 'NEXT STOP · 下一站', t: '興趣愛好', a: '→' },
-    job: { href: 'experience.html', k: 'BACK · 返回', t: '回到工作經驗', a: '↺' },
+    job: { href: 'index.html#experience', k: 'BACK · 返回', t: '回到經歷', a: '↺' },
     work: { href: 'portfolio.html', k: 'BACK · 返回', t: '回到作品集', a: '↺' },
     hobbies: { href: 'certificates.html', k: 'NEXT STOP · 下一站', t: '證照', a: '→' },
     certificates: { href: 'index.html', k: 'BACK TO ORBIT · 返回', t: '回到首頁', a: '↺' }
@@ -145,7 +145,8 @@
     if (P.greeting) $('#hero-hello').textContent = P.greeting;
     $('#hero-name').textContent = P.name;
     $('#hero-sub').textContent = P.subtitle;
-    $('#about-text').textContent = P.about;
+    // 自傳：每換一行就是新的一段
+    $('#about-text').innerHTML = String(P.about || '').split(/\n+/).filter((x) => x.trim()).map((x) => `<p>${esc(x.trim())}</p>`).join('');
     if (P.photo) $('#about-photo').innerHTML = `<img src="${esc(P.photo)}" alt="${esc(P.name)}">`;
     const desc = (d) => Array.isArray(d)
       ? `<ul>${d.map((x) => `<li>${aiLine(x)}</li>`).join('')}</ul>`
@@ -179,11 +180,12 @@
     return { org, role: rest.join(' · ') };
   };
 
-  if (page === 'experience') {
+  // 工作經驗現在放在首頁（#experience 區塊）
+  if ($('#exp-list')) {
     const list = P.internships || [];
     const box = $('#exp-list');
     if (!list.length) {
-      box.innerHTML = '<p class="work-empty">工作經驗整理中，敬請期待。</p>';
+      box.innerHTML = '<p class="work-empty">經歷整理中，敬請期待。</p>';
     } else {
       // 左邊只放工作名稱；點哪一份，右邊就換成那份工作做了什麼、有哪些作品
       const norm = (t) => String(t || '').replace(/[\s·・|｜]/g, '');
@@ -198,7 +200,7 @@
         }));
         return out;
       };
-      box.innerHTML = `<div class="xp-tabs" role="tablist" aria-label="工作經驗" aria-orientation="vertical">` +
+      box.innerHTML = `<div class="xp-tabs" role="tablist" aria-label="經歷" aria-orientation="vertical">` +
         list.map((e, i) => `<button type="button" class="xp-tab" role="tab" id="xp-tab-${i}" aria-controls="xp-panel" data-i="${i}">${esc(jobName(e).org)}</button>`).join('') +
         `</div><div class="xp-panel" id="xp-panel" role="tabpanel" tabindex="-1"></div>`;
       const tabs = [...box.querySelectorAll('.xp-tab')];
@@ -254,8 +256,10 @@
         ev.preventDefault();
         pick(i, true);
       });
-      window.addEventListener('hashchange', () => show(fromHash()));
+      window.addEventListener('hashchange', () => { if (/^#j=\d+$/.test(location.hash)) show(fromHash()); });
       show(fromHash());
+      // 從作品頁按「返回」回來時（網址是 #j=N），直接捲到工作經驗區
+      if (/^#j=\d+$/.test(location.hash)) $('#experience')?.scrollIntoView();
     }
   }
 
@@ -398,7 +402,7 @@
     // 從工作經驗詳細頁點進來的，返回鍵就回那份工作
     const from = (new URLSearchParams(location.search).get('from') || '').match(/^(job|exp)(\d+)$/);
     if (from && (P.internships || [])[+from[2]]) {
-      $('#work-back').href = from[1] === 'exp' ? `experience.html#j=${from[2]}` : `job.html?j=${from[2]}`;
+      $('#work-back').href = from[1] === 'exp' ? `index.html#j=${from[2]}` : `job.html?j=${from[2]}`;
       $('#work-back').textContent = `← 回${jobName(P.internships[+from[2]]).org}`;
     }
     const details = `${p.description ? `<p>${esc(p.description)}</p>` : ''}${jobLine(p)}` +
