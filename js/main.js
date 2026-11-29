@@ -114,15 +114,15 @@
 
   /* ---------- CV buttons: data-cv="preview" opens the PDF, data-cv="download" saves it ---------- */
   const CV_LANGS = [
-    { file: P.cvPdf, preview: '預覽中文 CV →', download: '下載中文 CV ↓', name: `${P.name}_CV.pdf`, lang: 'zh-Hant' },
-    { file: P.cvPdfEn, preview: 'Preview English CV →', download: 'Download English CV ↓', name: 'Janelee_CV.pdf', lang: 'en' }
+    { file: P.cvPdf, preview: '預覽中文履歷 →', download: '下載中文履歷 ↓', name: `${P.name}_Resume.pdf`, lang: 'zh-Hant' },
+    { file: P.cvPdfEn, preview: 'Preview English Resume →', download: 'Download English Resume ↓', name: 'Janelee_Resume.pdf', lang: 'en' }
   ];
   document.querySelectorAll('[data-cv]').forEach((a) => {
     const isPreview = a.dataset.cv === 'preview';
     const group = document.createElement('div');
     group.className = 'cv-pick';
     group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', isPreview ? '預覽 CV' : '下載 CV');
+    group.setAttribute('aria-label', isPreview ? '預覽履歷' : '下載履歷');
     if (a.getAttribute('style')) group.setAttribute('style', a.getAttribute('style'));
     CV_LANGS.forEach((c) => {
       const b = document.createElement('a');
@@ -134,7 +134,7 @@
         if (isPreview) { b.target = '_blank'; b.rel = 'noopener'; }
         else b.setAttribute('download', c.name);
       }
-      else { b.setAttribute('aria-disabled', 'true'); b.title = '尚未上傳 CV'; }
+      else { b.setAttribute('aria-disabled', 'true'); b.title = '尚未上傳履歷'; }
       group.appendChild(b);
     });
     a.replaceWith(group);
