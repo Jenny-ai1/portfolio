@@ -562,7 +562,7 @@
       }).join('');
       const shown = cur === '總覽' ? all : all.filter((x) => x.category === cur);
       list.innerHTML = shown.map((c, i) =>
-        `<div class="cert"><div class="stub">${c.year ? `<b>${esc(c.year)}</b><span>取得</span>` : '<b class="check" aria-hidden="true">✓</b><span>已取得</span>'}</div>` +
+        `<div class="cert"${c.color ? ` style="--stub:${esc(c.color)}"` : ''}><div class="stub">${c.year ? `<b>${esc(c.year)}</b><span>取得</span>` : '<b class="check" aria-hidden="true">✓</b><span>已取得</span>'}</div>` +
         `<div class="info"><div class="text"><span class="ccat">${esc(c.category)}</span><h3>${esc(c.name)}</h3><span class="issuer">${esc(c.issuer)}</span></div>` +
         `<div class="actions"><span class="result">${esc(c.result)}</span>` +
         (c.img ? `<button class="see" data-i="${all.indexOf(c)}">查看證書 →</button>` : '') +

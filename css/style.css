@@ -459,21 +459,21 @@ button { font-family: inherit; }
 .cert { display: flex; background: var(--cream); color: var(--bg); border-radius: 20px; overflow: hidden; transition: transform .25s; }
 .cert:hover { transform: translateX(6px); }
 .cert .stub {
-  flex: 0 0 clamp(78px, 11cqw, 110px); background: var(--yellow); border-right: 3px dashed var(--bg);
+  flex: 0 0 clamp(78px, 11cqw, 110px); background: var(--stub, var(--yellow)); border-right: 3px dashed var(--bg);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 16px 8px;
 }
 .cert .stub b { font: 700 clamp(20px, 2.4cqw, 26px) var(--font-en); }
 .cert .stub span { font: 700 11px var(--font-tc); letter-spacing: .1em; }
 .cert .info {
   flex: 1 1 0; min-width: 0; padding: clamp(16px, 2.5cqw, 24px) clamp(18px, 3cqw, 28px);
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px 20px;
 }
-.cert .text { flex: 1 1 240px; display: flex; flex-direction: column; gap: 4px; }
+.cert .text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .cert .ccat { font: 700 12px var(--font-tc); color: var(--red); letter-spacing: .08em; }
 .cert h3 { margin: 0; font: 900 clamp(16px, 1.8cqw, 19px)/1.35 var(--font-tc); }
 .cert .issuer { font-size: 14px; color: var(--muted-2); }
-.cert .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.cert .result { font: 900 14px var(--font-tc); padding: 6px 14px; border-radius: 999px; background: var(--bg); color: var(--cream); }
+.cert .actions { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.cert .result { white-space: nowrap; font: 900 14px var(--font-tc); padding: 6px 14px; border-radius: 999px; background: var(--bg); color: var(--cream); }
 .cert .see { font: 900 14px var(--font-tc); color: var(--red); text-decoration: none; white-space: nowrap; background: none; border: 0; padding: 0; cursor: pointer; }
 .cert .see:hover { color: var(--bg); }
 

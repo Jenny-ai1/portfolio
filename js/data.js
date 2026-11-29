@@ -608,6 +608,15 @@ window.SITE = {
   ],
   "certificates": [
     {
+      "year": "",
+      "category": "其他",
+      "name": "多益英語測驗 TOEIC",
+      "issuer": "ETS",
+      "result": "720 分",
+      "img": "",
+      "color": "#2ec4b6"
+    },
+    {
       "year": "2025",
       "category": "其他",
       "name": "金融市場常識與職業道德",
